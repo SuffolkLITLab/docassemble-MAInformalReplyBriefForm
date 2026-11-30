@@ -174,7 +174,7 @@ review:
       **Case**: ${ docket_number }, ${ first_caption } v. ${ second_caption }, ${ lower_court_name }
   - Edit: filer_name
     button: |
-      **Your information**: ${ filer_name }, ${ filer_pronouns }, ${ mailing_address }, ${ filer_phone }, ${ filer_email }, ${ brief_date }
+      **Your information**: ${ ", ".join(str(item) for item in [filer_name, filer_pronouns, mailing_address, filer_phone, filer_email, brief_date] if item) }
   - Edit: appeal_reply_arguments
     button: |
       **Argument**: ${ appeal_reply_arguments }
@@ -215,6 +215,21 @@ subquestion: |
 
   ${ action_button_html(url_action('review_informal_reply_brief_form'), label='Edit answers') }
 ---
+depends on:
+  - docket_number
+  - first_caption
+  - second_caption
+  - lower_court_name
+  - filer_name
+  - filer_pronouns
+  - mailing_address
+  - filer_phone
+  - filer_email
+  - brief_date
+  - appeal_reply_arguments
+  - appeal_reply_conclusion
+  - filing_method
+  - recipients
 attachment:
   name: Informal reply brief
   filename: informal_reply_brief
