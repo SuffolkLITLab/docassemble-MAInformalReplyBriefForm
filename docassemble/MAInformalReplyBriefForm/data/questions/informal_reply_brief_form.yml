@@ -6,10 +6,10 @@ include:
 metadata:
   title: Massachusetts Appeals Court informal reply brief
   short title: Informal reply brief
-  description: Prepare a reply to the other side’s brief in a Massachusetts Appeals Court panel case.
-  can_I_use_this_form: Use this interview if you represent yourself, are not a lawyer, and are the appellant in a panel case. For a cross-appeal, check the separate briefing rules with the clerk.
-  before_you_start: Get the Appeals Court caption, docket number, appellee’s brief, and the record or transcripts you will cite. Have the names and addresses for service.
-  when_you_are_finished: Sign the brief, serve each other party, complete the certificates, and file with the Appeals Court.
+  description: Write a reply to the other side in your Massachusetts Appeals Court case.
+  can_I_use_this_form: Use this form if you filed the appeal, speak for yourself, and are not a lawyer. Your case must be on the panel docket. Look for a P in the case number. If the other side also filed an appeal, ask the clerk which rules to use.
+  before_you_start: Get your case number, the names on the case, and the other side’s brief. Have the court papers and pages you want to cite. Get each person’s name and address so you can send them a copy.
+  when_you_are_finished: Sign your brief. Send a copy to the other side. Fill in the forms that show how you sent it. File your papers with the Appeals Court.
   maturity: testing
   estimated_completion_minutes: 45
   estimated_completion_delta: 30
@@ -55,16 +55,17 @@ id: who may use this brief
 question: |
   Is this the right brief for your appeal?
 subquestion: |
-  You can use this form if **all** of these apply:
+  You can use this form if **all** of these are true:
 
-  * You are the person who appealed. You represent yourself and are not a lawyer.
-  * Your Massachusetts Appeals Court case is on the panel docket. It has a “P” in the docket number.
-  * You want to answer the other side’s brief. This is an ordinary appeal without a cross-appeal.
+  * You filed the appeal. You speak for yourself and are not a lawyer.
+  * Your case is on the Massachusetts Appeals Court’s panel docket. Look for a “P” in your case number.
+  * The other side filed a brief (a written argument). You want to reply to it.
+  * The other side did not file a cross-appeal. A cross-appeal means they also asked the court to change the decision.
 
-  A reply is optional. Have the other side’s brief and the record ready.
-  Check your due date and any orders in your case. Read the [court’s pilot program rules](https://www.mass.gov/info-details/appeals-court-informal-brief-pilot-program).
+  You can choose whether to file a reply. Check the due date and any court orders in your case.
+  Read the [court’s rules for informal briefs](https://www.mass.gov/info-details/appeals-court-informal-brief-pilot-program).
 fields:
-  - Do all of these apply to you?: eligible
+  - Are all four true for your case?: eligible
     datatype: yesnoradio
 ---
 id: other appeals
@@ -72,8 +73,8 @@ event: different_brief
 question: |
   Check the forms for your appeal
 subquestion: |
-  This interview prepares an appellant’s reply in an ordinary panel appeal.
-  [Find Appeals Court forms and filing guidance](https://www.mass.gov/info-details/guide-to-civil-and-criminal-panel-appeals).
+  This form is for people who filed an appeal and want to reply to the other side’s brief. Ask the clerk which form fits your case.
+  [Find forms and help from the Appeals Court](https://www.mass.gov/info-details/guide-to-civil-and-criminal-panel-appeals).
 buttons:
   - Exit: exit
 ---
@@ -81,9 +82,9 @@ id: appeals court caption
 question: |
   What case are you appealing?
 subquestion: |
-  Copy the names in the same order as the Appeals Court lists them. Include all parties listed on each side.
+  Copy the names from the heading on your Appeals Court papers. Keep them in the same order. List each person or group on each side.
 fields:
-  - Appeals Court docket number: docket_number
+  - Appeals Court case number (docket number): docket_number
     hint: 2026-P-0123
   - Names listed first: first_caption
   - Names listed second: second_caption
@@ -91,15 +92,15 @@ fields:
 ---
 id: appellant contact
 question: |
-  What information should appear on your brief?
+  How can the court reach you?
 subquestion: |
-  Use the contact information you can give the court and other parties. If an address is confidential, ask the clerk how to protect it.
+  Give an address you can share with the court and the other side. If you need to keep it private, ask the clerk what to put here.
 fields:
   - Your full name: filer_name
   - Your pronouns (optional): filer_pronouns
     required: False
-  - Full mailing address, including ZIP code: mailing_address
-    hint: Include street, unit, city, state, and ZIP code.
+  - Your mailing address: mailing_address
+    hint: Include your street, unit, city, state, and ZIP code.
     input type: area
   - Phone number: filer_phone
     required: False
@@ -112,14 +113,15 @@ fields:
 ---
 id: arguments
 question: |
-  How do you respond to the other side’s arguments?
+  What is your reply to the other side?
 subquestion: |
-  Answer the points the other side made. Cite the laws, rules, or court decisions that support your response.
-  For each fact, cite the page in the record or transcript that supports it.
+  Answer the points in the other side’s brief. Name each law, rule, or court case that supports your point.
+  For each fact, give the page in the record papers or the transcript that shows it. The transcript is the written record of what was said in court.
 
-  Leave out new facts and issues. You cannot add another record appendix.
-  Keep private identifiers and information protected by a court order out of your public brief.
-  The court allows 15 double-spaced pages from the start of your argument through your signature.
+  Leave out new facts and issues. Do not add another set of case papers (a record appendix).
+  Leave out private details, like Social Security numbers. Leave out facts the law or a court order keeps private.
+
+  Use no more than 15 double-spaced pages. Count from the first page of your argument to the end of the section where you sign.
 fields:
   - Your argument: appeal_reply_arguments
     input type: area
@@ -129,7 +131,7 @@ id: conclusion
 question: |
   What do you want the Appeals Court to do?
 subquestion: |
-  For example, you could ask the court to reverse the decision or send the case back for a new trial.
+  For example, you can ask the court to change the decision. Or you can ask it to send the case back for a new trial.
 fields:
   - What you are asking for: appeal_reply_conclusion
     input type: area
@@ -138,27 +140,27 @@ id: filing method
 question: |
   How will you file your brief?
 subquestion: |
-  Your choice determines which mailing certificate you get. Filing with the court and sending copies to other parties are separate steps.
+  If you mail the brief, we will add a form for you to sign. It tells the court when you mailed it. You must also send a copy to each other party or their lawyer.
 fields:
-  - Filing method: filing_method
+  - How will you send it to the court?: filing_method
     input type: radio
     choices:
       - File online through eFileMA: electronic
-      - Mail the brief by first-class mail or its equivalent: mail
-      - Deposit it in a state or federal institution’s internal mail system: institution
-      - Deliver a paper copy to the clerk: hand
+      - Send it by first-class mail or an equivalent service: mail
+      - Use the mail system where I am held in a state or federal facility: institution
+      - Take a paper copy to the clerk: hand
 ---
 id: certificate recipients
 question: |
-  Who will receive a copy of the brief?
+  Who will you send the brief to?
 subquestion: |
-  List every other party’s lawyer. For a party without a lawyer, list that person.
-  For each recipient, give their name, mailing address, email address if known, and how you will send the copy.
-  For electronic service, the recipient must consent. [Read Rule 13 on service](https://www.mass.gov/rules-of-appellate-procedure/appellate-procedure-rule-13-filing-and-service).
+  If the other party has a lawyer, list the lawyer. If they do not, list the party. Do this for each party.
+  Give each person’s name and mailing address. Add their email address if you know it. Say how you will send their copy.
+  To send it online, the person must agree to get it that way. [Read Rule 13 about sending copies](https://www.mass.gov/rules-of-appellate-procedure/appellate-procedure-rule-13-filing-and-service).
 
-  After you send the copies, check this list and sign the certificate with the actual date of service.
+  After you send the copies, check the list. On the certificate of service, write the date you sent them and sign your name.
 fields:
-  - Recipients, methods, and addresses: recipients
+  - Names, addresses, and how you will send each copy: recipients
     input type: area
 ---
 id: review reply brief
@@ -168,33 +170,33 @@ question: |
 review:
   - Edit: eligible
     button: |
-      **Eligibility**: ${ yesno(eligible) }
+      **Can you use this form?**: ${ yesno(eligible) }
   - Edit: docket_number
     button: |
       **Case**: ${ docket_number }, ${ first_caption } v. ${ second_caption }, ${ lower_court_name }
   - Edit: filer_name
     button: |
-      **Your information**: ${ ", ".join(str(item) for item in [filer_name, filer_pronouns, mailing_address, filer_phone, filer_email, brief_date] if item) }
+      **Your contact details**: ${ ", ".join(str(item) for item in [filer_name, filer_pronouns, mailing_address, filer_phone, filer_email, brief_date] if item) }
   - Edit: appeal_reply_arguments
     button: |
       **Argument**: ${ appeal_reply_arguments }
   - Edit: appeal_reply_conclusion
     button: |
-      **Relief requested**: ${ appeal_reply_conclusion }
+      **What you want the court to do**: ${ appeal_reply_conclusion }
   - Edit: filing_method
     button: |
-      **Filing method**: ${ word(filing_method) }
+      **How you will file**: ${ word(filing_method) }
   - Edit: recipients
     button: |
-      **People to serve**: ${ recipients }
+      **Who gets a copy**: ${ recipients }
 ---
 id: preview reply
 question: |
   Preview your reply brief
 subquestion: |
   [Open the brief to check the pages](${ reply_document.pdf.url_for() }).
-  The argument starts at page 1. Your signature block must end by numbered page 15.
-  Check the names, addresses, citations, and service details. Shorten the argument if needed.
+  Page 1 is the first page of your argument. The whole section where you sign must end by page 15.
+  Check the names, addresses, and page numbers you cite. Check who gets a copy. Shorten your reply if needed.
 
   ${ action_button_html(url_action('review_informal_reply_brief_form'), label='Edit answers') }
 continue button field: brief_preview
@@ -207,11 +209,12 @@ subquestion: |
   [Download your brief (PDF)](${ reply_document.pdf.url_for() }) or [edit it in Word](${ reply_document.docx.url_for() }).
   [Download the filing instructions](${ next_steps.pdf.url_for() }).
 
-  Sign and date your brief. Send a copy to each other party or their lawyer.
-  Fill in and sign the certificate of service with the actual service date. If you mail the brief, fill in the mailing certificate too.
-  You can sign on paper or type /s/ followed by your name in the Word file. For online filing, save the finished document as a PDF.
+  1. Sign and date your brief. You can sign on paper. In Word, type /s/ and then your name.
+  2. Send a copy to each other party’s lawyer. If they have no lawyer, send it to the party.
+  3. On the certificate of service, write the date you sent the copies. Sign it. If you mail the brief to the court, fill in and sign the mailing certificate too.
+  4. File with the Appeals Court by your due date. If you file online, save the signed papers as one PDF.
 
-  File with the Appeals Court by your deadline. This interview does not file or send your papers.
+  You still need to send and file your papers yourself.
 
   ${ action_button_html(url_action('review_informal_reply_brief_form'), label='Edit answers') }
 ---
