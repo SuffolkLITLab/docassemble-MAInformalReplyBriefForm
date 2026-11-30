@@ -1,439 +1,232 @@
 ---
 include:
   - docassemble.AssemblyLine:assembly_line.yml
-  - docassemble.MassAccess:massaccess.yml
+  - docassemble.LITLabTheme:main.yml
 ---
 metadata:
-  title: >-
-    Informal reply brief
-  short title: >-
-    Informal reply brief
-  description: |-
-    This interview helps someone in Massachusetts write a reply brief for the Appeals Court
-  can_I_use_this_form: |
-    If you are replying to a brief that somebody else wrote, you can use this interview.
-  before_you_start: |
-    You will need to know the following information to complete this interview:
-
-        * The **Appeals Court** docket number for your case
-        * The **Trial Court** docket number for your case
-        * The names of the plaintiff(s) and defendant(s) in your trial court case
-        * The current due date for your brief
-        * The date by which you are able to file your brief by, within the court guidelines 
-  maturity: production
-  estimated_completion_minutes: 30
-  estimated_completion_delta: 5
-  LIST_topics: 
-    - "CO-00-00-00-00"
-    - "CO-02-00-00-00"
-    - "CO-03-00-00-00"
-    - "CO-07-05-00-00"
+  title: Massachusetts Appeals Court informal reply brief
+  short title: Informal reply brief
+  description: Prepare a reply to the other side’s brief in a Massachusetts Appeals Court panel case.
+  can_I_use_this_form: Use this interview if you represent yourself, are not a lawyer, and are the appellant in a panel case. For a cross-appeal, check the separate briefing rules with the clerk.
+  before_you_start: Get the Appeals Court caption, docket number, appellee’s brief, and the record or transcripts you will cite. Have the names and addresses for service.
+  when_you_are_finished: Sign the brief, serve each other party, complete the certificates, and file with the Appeals Court.
+  maturity: testing
+  estimated_completion_minutes: 45
+  estimated_completion_delta: 30
+  LIST_topics:
+    - CO-07-05-00-00
   tags:
-    - "CO-00-00-00-00"
-    - "CO-02-00-00-00"
-    - "CO-03-00-00-00"
-    - "CO-07-05-00-00"
+    - CO-07-05-00-00
   authors:
     - Jack Brandt
   original_form:
-    - https://www.mass.gov/info-details/appeals-court-informal-brief-pilot-program
-  original_form_published_on: ""
-  help_page_url: >-
-    https://www.mass.gov/info-details/appeals-court-informal-brief-pilot-program
-  help_page_title: >-
-    AppealsCourt
-  allowed_courts: 
-    - "Appeals Court"
-  typical_role: "appellant"
-  al_weaver_version: "1.11.0"
-  generated_on: "2024-10-24"
+    - https://www.mass.gov/doc/informal-reply-brief-form/download
+  help_page_url: https://www.mass.gov/info-details/appeals-court-informal-brief-pilot-program
+  help_page_title: Appeals Court informal brief pilot program
+  allowed_courts:
+    - Appeals Court
+  typical_role: appellant
   languages:
     - en
   jurisdiction: NAM-US-US+MA
-  review_date: 2024-10-24
+  review_date: 2026-11-30
   form_titles:
-    - Informal reply brief form
-  form_numbers: []
-  update_notes: |
+    - Informal Reply Brief
+  integrated_efiling: false
+  integrated_email_filing: false
 ---
-code: |
-  # This controls the default country and list of states in address field questions
-  AL_DEFAULT_COUNTRY = "US"
+template: interview_short_title
+content: Massachusetts Appeals Court informal reply brief
 ---
-code: |
-  # This controls the default state in address field questions
-  AL_DEFAULT_STATE = "MA"
----
-code: |
-  github_repo_name =  'docassemble-InformalReplyBriefForm'
----
-code: |
-  interview_short_title = "File a Informal reply brief form"
----
-code: |
-  al_form_type = "appeal" 
----
-objects:
-  - users: ALPeopleList.using(there_are_any=True)
-  - other_parties: ALPeopleList.using(there_are_any=True)
-  - challenged_judgments: DAList.using(target_number=1, there_are_any=True)
-  - appeal_facts: DAList.using(target_number=1, there_are_any=True)
-  - appeal_arguments: DAList.using(target_number=1, there_are_any=True)
----
-sections:
-  - review_informal_reply_brief_form: Review your answers
----
-#################### Interview order #####################
-comment: |
-  Controls order and branching logic for questions specific to this form
-id: interview_order_informal_reply_brief_form
-code: |
-  # Set the allowed courts for this interview
-  allowed_courts
-  nav.set_section("review_informal_reply_brief_form")
-  # Below sets the user_role and user_ask_role by asking a question.
-  # You can set user_ask_role directly instead to either 'plaintiff' or 'defendant'
-  # user_ask_role #user is appellant
-  user_role
-  users.gather()
-  users[0].pronouns
-  users[0].email
-  users[0].phone_number
-  users[0].address.address
-  set_parts(subtitle=str(users))
-  Information
-  set_progress(16)
-  other_parties.gather()
-  set_progress(32)
-  other_parties[0].email
-  other_parties[0].address.address
-  docket_number
-  set_progress(48)
-  trial_court
-  appeal_reply_arguments
-  appeal_reply_conclusion
-  set_progress(64)
-  filing_institution
-  filing_electronic
-  filing_mail
-  signature_fields
-  users[0].signature_date
-  interview_order_informal_reply_brief_form = True
----
-###################### Main order ######################
-comment: |
-  This block includes the logic for standalone interviews.
-  Delete mandatory: True to include in another interview
 mandatory: True
 code: |
   al_intro_screen
-  informal_reply_brief_form_intro
-  interview_order_informal_reply_brief_form
-  signature_date
-  # Store anonymous data for analytics / statistics
-  store_variables_snapshot(
-      persistent=True,
-      data={
-          "zip": showifdef("users[0].address.zip"),
-          "reached_interview_end": True,
-      },
-  )
-  informal_reply_brief_form_download
+  if not eligible:
+    different_brief
+  docket_number
+  filer_name
+  appeal_reply_arguments
+  appeal_reply_conclusion
+  filing_method
+  recipients
+  brief_preview
+  brief_download
 ---
-id: Informal_reply_brief_form
-continue button field: informal_reply_brief_form_intro
+id: who may use this brief
 question: |
-  Informal reply brief form
+  Is this the right brief for your appeal?
 subquestion: |
-    You will need to know the following information to complete this interview:
+  You can use this form if **all** of these apply:
 
-        * The **Appeals Court** docket number for your case
-        * The **Trial Court** docket number for your case
-        * The names of the plaintiff(s) and defendant(s) in your trial court case
-        * The current due date for your brief
-        * The date by which you are able to file your brief by, within the court guidelines 
+  * You are the person who appealed. You represent yourself and are not a lawyer.
+  * Your Massachusetts Appeals Court case is on the panel docket. It has a “P” in the docket number.
+  * You want to answer the other side’s brief. This is an ordinary appeal without a cross-appeal.
+
+  A reply is optional. Have the other side’s brief and the record ready.
+  Check your due date and any orders in your case. Read the [court’s pilot program rules](https://www.mass.gov/info-details/appeals-court-informal-brief-pilot-program).
+yesno: eligible
 ---
-id: Users 0 signature date
+id: other appeals
+event: different_brief
 question: |
-  Today's Date
+  Check the forms for your appeal
+subquestion: |
+  This interview prepares an appellant’s reply in an ordinary panel appeal.
+  [Find Appeals Court forms and filing guidance](https://www.mass.gov/info-details/guide-to-civil-and-criminal-panel-appeals).
+buttons:
+  - Exit: exit
+---
+id: appeals court caption
+question: |
+  What case are you appealing?
+subquestion: |
+  Copy the names in the same order as the Appeals Court lists them. Include all parties listed on each side.
 fields:
-  - "Today's date": users[0].signature_date
-    datatype: date
+  - Appeals Court docket number: docket_number
+    hint: 2026-P-0123
+  - Names listed first: first_caption
+  - Names listed second: second_caption
+  - Name of the court that decided the case: lower_court_name
 ---
-id: Users 0 pronouns
+id: appellant contact
 question: |
-  What are your pronouns?
-fields: 
-  - "My pronouns are": users[0].pronouns
-    input type: text
+  What information should appear on your brief?
+subquestion: |
+  Use the contact information you can give the court and other parties. If an address is confidential, ask the clerk how to protect it.
+fields:
+  - Your full name: filer_name
+  - Your pronouns (optional): filer_pronouns
     required: False
+  - Full mailing address, including ZIP code: mailing_address
+    hint: Include street, unit, city, state, and ZIP code.
+    input type: area
+  - Phone number: filer_phone
+    required: False
+  - Email address: filer_email
+    datatype: email
+    required: False
+  - Date of the brief: brief_date
+    datatype: date
+    default: ${ today() }
 ---
-id: Information
+id: arguments
 question: |
-  Information
+  How do you respond to the other side’s arguments?
 subquestion: |
-  - The purpose of a reply brief is to respond to arguments raised by the appellee in their brief, not to repeat arguments already made in your original brief.
+  Answer the points the other side made. Cite the laws, rules, or court decisions that support your response.
+  For each fact, cite the page in the record or transcript that supports it.
 
-  - You can use this form to file an informal reply brief if you are appealing a court's decision to the Massachusetts Appeals Court.
-
-
-  Click "Help" to access a checklist for filing a reply brief
-help: |
-    - https://www.mass.gov/info-details/checklist-for-preparing-a-brief-and-record-appendix
-continue button field: Information
----
-id: docket number 
-question: |
-  What is the **Appeals Court** docket number for your case?
+  Leave out new facts and issues. You cannot add another record appendix.
+  Keep private identifiers and information protected by a court order out of your public brief.
+  The court allows 15 double-spaced pages from the start of your argument through your signature.
 fields:
-  - "Docket number": docket_number
-    help: |
-      Example: 1448CV001026
+  - Your argument: appeal_reply_arguments
+    input type: area
+    rows: 12
 ---
-id: Appeal reply arguments
+id: conclusion
 question: |
-  What is your argument?
-subquestion: |  
-    - You may respond to specific arguments made in the appellee brief, supporting your response(s) with citations to legal authorities such as case decisions (preferably from Massachusetts), statutes, regulations, court rules, constitutional provisions, or other authorities.  Any facts you discuss must be followed by a reference to the page(s) in the record appendix, supplemental appendix, or transcript(s) where the fact(s) appear(s).  
-    - You may not discuss new facts or make new arguments, because the other side will not have a chance to respond.  The rules for confidential and impounded information that apply to all briefs, including informal appellant and appellee briefs, also apply to this informal reply brief.
-fields: 
-  - "Appeal reply arguments": appeal_reply_arguments
+  What do you want the Appeals Court to do?
+subquestion: |
+  For example, you could ask the court to reverse the decision or send the case back for a new trial.
+fields:
+  - What you are asking for: appeal_reply_conclusion
     input type: area
 ---
-id: Appeal reply conclusion
+id: filing method
 question: |
-  Appeal reply conclusion
+  How will you file your brief?
 subquestion: |
-  Write a statement of what you are asking the Appeals Court to do (for example, affirm the judgment)
+  Your choice determines which mailing certificate you get. Filing with the court and sending copies to other parties are separate steps.
 fields:
-  - "Appeal reply conclusion": appeal_reply_conclusion
+  - Filing method: filing_method
+    input type: radio
+    choices:
+      - File online through eFileMA: electronic
+      - Mail the brief by first-class mail or its equivalent: mail
+      - Deposit it in a state or federal institution’s internal mail system: institution
+      - Deliver a paper copy to the clerk: hand
+---
+id: certificate recipients
+question: |
+  Who will receive a copy of the brief?
+subquestion: |
+  List every other party’s lawyer. For a party without a lawyer, list that person.
+  For each recipient, give their name, mailing address, email address if known, and how you will send the copy.
+  For electronic service, the recipient must consent. [Read Rule 13 on service](https://www.mass.gov/rules-of-appellate-procedure/appellate-procedure-rule-13-filing-and-service).
+
+  After you send the copies, check this list and sign the certificate with the actual date of service.
+fields:
+  - Recipients, methods, and addresses: recipients
     input type: area
 ---
-id: filing_institution
-question: |
-  Are you currently in a federal or state prison?
-fields:
-  - In a federal or state prison: filing_institution
-    datatype: yesnoradio
-help: |
-      If you are in a federal or state prison, then you will mail the brief. There is a form that will automatically attach to your document. 
----
-id: filing_mail
-question: |
-  Are you filing this brief in the **mail**?
-  
-  - **Note:** You can only file this brief one time. If you choose to file by mail, do not file electronically. If you choose to file electronically, do not file by mail.
-fields:
-  - Filing by mail: filing_mail
-    datatype: yesnoradio
----
-id: filing_electronic
-question: |
-  Are you filing this brief **electronically**?
-  
-  - **Note:** You can only file this brief one time. If you choose to file by mail, do not file electronically. If you choose to file electronically, do not file by mail.
-fields:
-  - Filing electronically: filing_electronic
-    datatype: yesnoradio
-help: |
-  We will give you instructions on how to do this at the end of the interview. If you choose to select "No" then you will have to mail the brief. We will automatically fill out a form for you that will attach to your brief.
----
-id: user role
-question: |
-  Are you an appellant or appellee ?
-subquestion: | 
-  This form is for appellants. An **appellant** is a party who is asks a higher court to review the decision of the lower court, regardless of their party designation in the trial court.
-  
-  An **appellee** is a party who is not appealing and intends to respond to the appellant's request for a review of the lower court's decision, regardless of their party designation in the trial court.
-  
-fields: 
-  - no label: user_role 
-    input type: radio 
-    choices: 
-      - Appellant: APPELLANT #only offering one option for the user. We can make this conditional to direct the user to either the appellant brief or appellee brief.
----
-id: preview informal_reply_brief_form
-question: |
-  Preview your form before you sign it
-subquestion: |
-  Here is a preview of the form you will sign on the next page.   
-  
-  ${ al_court_bundle.as_pdf(key='preview') }
-
-  Click the image to open it in a new tab. Click the "Edit answers" button
-  to edit your answers.
-
-  ${ action_button_html(url_action('review_informal_reply_brief_form'), label='Edit answers', color='info') }
-  
-  Remember to come back to this window to continue and sign your form.
-continue button field: informal_reply_brief_form_preview_question    
----
-code: |
-  signature_fields = ['users[0].signature']
----
-code: |
-  # This is a placeholder for the addresses that will be searched
-  # for matching address to court. Edit if court venue is based on 
-  # a different address than the user's
-  [user.address.address for user in users.complete_elements()]
-  addresses_to_search = [user.address for user in users.complete_elements()]
----
-id: informal reply brief form review screen
+id: review reply brief
 event: review_informal_reply_brief_form
 question: |
   Review your answers
 review:
-  - Edit: appeal_reply_conclusion
+  - Edit: eligible
     button: |
-      **Appeal reply conclusion**:
-      ${ appeal_reply_conclusion }
-  - Edit: users.revisit
-    button: |
-      **Users**
-
-      % for item in users:
-        * ${ item }
-      % endfor
-  - Edit: appeal_reply_arguments[i].legal_citation
-    button: |
-      **Appeal reply arguments[i].legal citation**:
-      ${ appeal_reply_arguments[i].legal_citation }
-  - Edit: other_parties.revisit
-    button: |
-      **Other parties**
-
-      % for item in other_parties:
-        * ${ item }
-      % endfor
+      **Eligibility**: ${ yesno(eligible) }
   - Edit: docket_number
     button: |
-      **Docket number**:
-      ${ docket_number }
-  - Edit: trial_court
+      **Case**: ${ docket_number }, ${ first_caption } v. ${ second_caption }, ${ lower_court_name }
+  - Edit: filer_name
     button: |
-      **Trial court**
-  
-      % if defined("trial_court.name.first"):
-      * name: ${ trial_court.name.full() }
-      % endif
-  - Edit: appeal_reply_arguments[i].reason
+      **Your information**: ${ filer_name }, ${ filer_pronouns }, ${ mailing_address }, ${ filer_phone }, ${ filer_email }, ${ brief_date }
+  - Edit: appeal_reply_arguments
     button: |
-      **Appeal reply arguments[i].reason**:
-      ${ appeal_reply_arguments[i].reason }
-  - Edit: appeal_reply_arguments[i].fact_reference
+      **Argument**: ${ appeal_reply_arguments }
+  - Edit: appeal_reply_conclusion
     button: |
-      **Appeal reply arguments[i].fact reference**:
-      ${ appeal_reply_arguments[i].fact_reference }
+      **Relief requested**: ${ appeal_reply_conclusion }
+  - Edit: filing_method
+    button: |
+      **Filing method**: ${ word(filing_method) }
+  - Edit: recipients
+    button: |
+      **People to serve**: ${ recipients }
 ---
-id: edit users
-continue button field: users.revisit
+id: preview reply
 question: |
-  Edit users
+  Preview your reply brief
 subquestion: |
-  ${ users.table }
+  [Open the brief to check the pages](${ reply_document.pdf.url_for() }).
+  The argument starts at page 1. Your signature block must end by numbered page 15.
+  Check the names, addresses, citations, and service details. Shorten the argument if needed.
 
-  ${ users.add_action() }
+  ${ action_button_html(url_action('review_informal_reply_brief_form'), label='Edit answers') }
+continue button field: brief_preview
 ---
-table: users.table
-rows: users
-columns:
-  - Email: |
-      row_item.email if defined("row_item.email") else ""
-  - Phone number: |
-      row_item.phone_number if defined("row_item.phone_number") else ""
-  - Signature date: |
-      row_item.signature_date if defined("row_item.signature_date") else ""
-  - Pronouns: |
-      row_item.pronouns if defined("row_item.pronouns") else ""
-  - Address: |
-      row_item.address.block() if defined("row_item.address.address") else ""
-  - Name: |
-      row_item.name.full() if defined("row_item.name.first") else ""
-  - Signature: |
-      row_item.signature if defined("row_item.signature") else ""
-edit:
-  - email
-  - phone_number
-  - signature_date
-  - pronouns
-  - address.address
-  - name.first
-  - signature
-confirm: True
-
----
-id: edit other parties
-continue button field: other_parties.revisit
+id: download informal reply brief form
+event: brief_download
 question: |
-  Edit other_parties
+  Download and sign your brief
 subquestion: |
-  ${ other_parties.table }
+  [Download your brief (PDF)](${ reply_document.pdf.url_for() }) or [edit it in Word](${ reply_document.docx.url_for() }).
+  [Download the filing instructions](${ next_steps.pdf.url_for() }).
 
-  ${ other_parties.add_action() }
----
-table: other_parties.table
-rows: other_parties
-columns:
-  - Email: |
-      row_item.email if defined("row_item.email") else ""
-  - Address: |
-      row_item.address.block() if defined("row_item.address.address") else ""
-  - Name: |
-      row_item.name.full() if defined("row_item.name.first") else ""
-edit:
-  - email
-  - address.address
-  - name.first
-confirm: True
+  Sign and date your brief. Send a copy to each other party or their lawyer.
+  Fill in and sign the certificate of service with the actual service date. If you mail the brief, fill in the mailing certificate too.
+  You can sign on paper or type /s/ followed by your name in the Word file. For online filing, save the finished document as a PDF.
 
----
-id: download informal_reply_brief_form
-event: informal_reply_brief_form_download
-question: |
-  All done
-subquestion: |
-  Thank you ${users}. Your form is ready to download and deliver.
-  
-  View, download and send your form below. Click the "Edit answers" button to fix any mistakes.
+  File with the Appeals Court by your deadline. This interview does not file or send your papers.
 
-  ${ action_button_html(url_action('review_informal_reply_brief_form'), label='Edit answers', color='info') }
-  
-  
-  ${ al_user_bundle.download_list_html() }
-  
-
-  ${ al_user_bundle.send_button_html(show_editable_checkbox=True) }
-
-progress: 100
----
-# ALDocument objects specify the metadata for each template
-objects:
-  - informal_reply_brief_form_Post_interview_instructions: ALDocument.using(title="Instructions", filename="informal_reply_brief_form_next_steps.docx", enabled=True, has_addendum=False)
-  - informal_reply_brief_form_attachment: ALDocument.using(title="Informal reply brief form", filename="informal_reply_brief_form", enabled=True, has_addendum=False, )
----
-# Bundles group the ALDocuments into separate downloads, such as for court and for the user
-objects:
-  - al_user_bundle: ALDocumentBundle.using(elements=[informal_reply_brief_form_Post_interview_instructions, informal_reply_brief_form_attachment], filename="informal_reply_brief_form", title="All forms to download for your records", enabled=True)
-  - al_court_bundle: ALDocumentBundle.using(elements=[informal_reply_brief_form_attachment],  filename="informal_reply_brief_form", title="All forms to deliver to court", enabled=True)
----
-# Each attachment defines a key in an ALDocument. We use `i` as the placeholder here so the same template is 
-# used for "preview" and "final" keys, and logic in the template checks the value of 
-# `i` to show or hide the user's signature
-attachment:
-  name: Post-interview-Instructions
-  filename: informal_reply_brief_form_next_steps
-  docx template file: informal_reply_brief_form_next_steps.docx
-  variable name: informal_reply_brief_form_Post_interview_instructions[i]
-  skip undefined: True
-  tagged pdf: True
+  ${ action_button_html(url_action('review_informal_reply_brief_form'), label='Edit answers') }
 ---
 attachment:
-  name: informal reply brief form
-  filename: informal_reply_brief_form
-  variable name: informal_reply_brief_form_attachment[i]
-  skip undefined: True
+  name: Informal reply brief
+  filename: informal_reply_brief
+  variable name: reply_document
   docx template file: informal_reply_brief_form.docx
+  valid formats:
+    - pdf
+    - docx
   tagged pdf: True
-
-
-
+---
+attachment:
+  name: Filing instructions
+  filename: reply_brief_instructions
+  variable name: next_steps
+  docx template file: informal_reply_brief_form_next_steps.docx
+  tagged pdf: True
