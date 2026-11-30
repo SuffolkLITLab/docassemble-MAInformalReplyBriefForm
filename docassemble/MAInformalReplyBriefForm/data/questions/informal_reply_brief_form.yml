@@ -19,8 +19,7 @@ metadata:
     - CO-07-05-00-00
   authors:
     - Jack Brandt
-  original_form:
-    - https://www.mass.gov/doc/informal-reply-brief-form/download
+  original_form: https://www.mass.gov/doc/informal-reply-brief-form/download
   help_page_url: https://www.mass.gov/info-details/appeals-court-informal-brief-pilot-program
   help_page_title: Appeals Court informal brief pilot program
   allowed_courts:
@@ -29,7 +28,7 @@ metadata:
   languages:
     - en
   jurisdiction: NAM-US-US+MA
-  review_date: 2026-11-30
+  review_date: "2026-11-30"
   form_titles:
     - Informal Reply Brief
   integrated_efiling: false
@@ -64,7 +63,9 @@ subquestion: |
 
   A reply is optional. Have the other side’s brief and the record ready.
   Check your due date and any orders in your case. Read the [court’s pilot program rules](https://www.mass.gov/info-details/appeals-court-informal-brief-pilot-program).
-yesno: eligible
+fields:
+  - Do all of these apply to you?: eligible
+    datatype: yesnoradio
 ---
 id: other appeals
 event: different_brief
