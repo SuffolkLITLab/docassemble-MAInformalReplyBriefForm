@@ -129,7 +129,7 @@ id: conclusion
 question: |
   What do you want the Appeals Court to do?
 subquestion: |
-  For example, you can ask the court to change the decision or send the case back for a new trial.
+  You can ask the court to change the decision. Or ask it to send the case back for a new trial.
 fields:
   - What you are asking for: appeal_reply_conclusion
     input type: area
